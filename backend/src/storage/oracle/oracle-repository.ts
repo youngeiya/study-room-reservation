@@ -3,7 +3,7 @@ import { OptimisticLockError } from '../optimistic-lock.error';
 import type { BaseEntity, Repository } from '../repository';
 import { UniqueViolationError } from '../unique-violation.error';
 import type { OracleDatabase } from './oracle-database';
-import type { ColumnSpec, TableSpec } from './oracle-mappings';
+import type { ColumnSpec, TableSpec } from '../table-specs';
 
 // 시각은 UTC ISO 문자열(2026-11-20T00:00:00.000Z) ↔ TIMESTAMP(3) 로 오간다.
 // JS Date 를 그대로 바인딩하면 Node 의 시간대가 끼어들 수 있어서, 문자열로 주고받고 DB 에서 형식 변환을 한다.

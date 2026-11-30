@@ -1,6 +1,7 @@
 /**
- * 컬렉션(코드의 이름) ↔ Oracle 테이블·컬럼 대응표. 테이블 정의는 db/oracle/02_schema.sql 과 같아야 한다.
- * 엔티티(도메인) 코드는 Oracle 을 모르게 두고, 매핑은 이 파일에만 모아 둔다.
+ * 컬렉션(코드의 이름) ↔ 관계형 DB 테이블·컬럼 대응표 (PostgreSQL·Oracle 구현이 함께 쓴다).
+ * 테이블 정의는 db/postgres/schema.sql, db/oracle/02_schema.sql 과 같아야 한다.
+ * 엔티티(도메인) 코드는 DB 를 모르게 두고, 매핑은 이 파일에만 모아 둔다.
  */
 export type ColumnType = 'string' | 'number' | 'timestamp';
 
@@ -141,6 +142,6 @@ const TABLES: TableSpec[] = [
 
 export function tableSpecOf(collection: string): TableSpec {
   const found = TABLES.find((x) => x.collection === collection);
-  if (!found) throw new Error(`Oracle 매핑이 없는 컬렉션입니다: ${collection}`);
+  if (!found) throw new Error(`테이블 매핑이 없는 컬렉션입니다: ${collection}`);
   return found;
 }

@@ -7,7 +7,7 @@ export interface TransactionOptions {
 
 /**
  * 저장 엔진의 계약. 서비스는 이 추상 클래스에만 의존하므로
- * JSON 파일(JsonDatabase)이든 Oracle(OracleDatabase)이든 서비스 코드는 그대로다.
+ * JSON 파일(JsonDatabase)이든 PostgreSQL·Oracle 이든 서비스 코드는 그대로다.
  *
  * 추상 클래스로 만든 이유: 인터페이스는 컴파일하면 사라져서 Nest 의 의존성 주입 이름표로 쓸 수 없지만,
  * 추상 클래스는 런타임에도 남아서 그대로 주입 이름표가 된다.
@@ -32,7 +32,7 @@ export abstract class Database {
 
   /**
    * 유니크 제약을 등록한다. (예: 삭제되지 않은 학생끼리 학번은 유일)
-   * JSON 구현은 커밋 때 직접 검사하고, Oracle 은 이미 DB 의 유니크 인덱스가 있어서 아무것도 하지 않는다.
+   * JSON 구현은 커밋 때 직접 검사하고, PostgreSQL·Oracle 은 DB 의 유니크 인덱스가 있어서 아무것도 하지 않는다.
    */
   abstract registerUnique(
     collection: string,
