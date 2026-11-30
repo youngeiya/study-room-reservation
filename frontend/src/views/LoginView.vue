@@ -35,12 +35,11 @@ async function submit(event: SubmitEventPromise) {
 
 <template>
   <v-main class="d-flex align-center justify-center" style="min-height: 100vh">
-    <!-- 시대인재 홈페이지처럼 상자 없이 흰 바탕에 왼쪽 정렬 -->
-    <div style="width: 100%; max-width: 400px" class="mx-4">
-      <div class="mb-8">
-        <BrandLogo :height="96" class="mb-5" />
-        <h1 class="text-h5">부엉이 라이브러리</h1>
-        <div class="text-body-1 mt-1" style="color: #8a8a8a">Study Room Reservation</div>
+    <v-card style="width: 100%; max-width: 420px" class="mx-4 pa-8">
+      <div class="text-center mb-6">
+        <BrandLogo :height="72" class="mb-4" />
+        <h1 class="text-h5">자리잡</h1>
+        <div class="text-body-2 mt-1 text-secondary">원하는 시간에, 자습실 자리를 미리 잡으세요</div>
       </div>
 
       <v-form @submit.prevent="submit">
@@ -77,6 +76,6 @@ async function submit(event: SubmitEventPromise) {
           {{ role === 'INSTRUCTOR' ? '강사 로그인' : '학생 로그인' }}
         </v-btn>
       </v-form>
-    </div>
+    </v-card>
   </v-main>
 </template>

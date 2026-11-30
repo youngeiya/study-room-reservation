@@ -9,7 +9,7 @@ export interface StudyRoom {
    * 정원·중복 같은 여러 행에 걸친 규칙이 동시 요청에서 깨지지 않게 한다.
    */
   version: number;
-  /** 과제 필수 필드는 아니지만, 화면에서 자습실을 구분하기 위해 추가한 필드 */
+  /** 화면에서 자습실을 구분하기 위한 이름 */
   name: string;
   /** 소속 관 코드 (MAIN 본관 · ANNEX 별관 · EAST 동관 · WEST 서관). 이전 데이터에는 없을 수 있다(없으면 본관으로 본다). */
   hall: HallCode;

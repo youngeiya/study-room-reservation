@@ -7,7 +7,7 @@ import type { Student, StudentPayload, StudentStatus } from '@/api/types'
 import AddressSearchDialog from '@/components/AddressSearchDialog.vue'
 import { useAction } from '@/composables/useAction'
 
-// FR-STD-01: 학생 목록 / FR-STD-02: 학생 등록·수정·삭제 (강사 전용 화면)
+// 학생 목록 / 학생 등록·수정·삭제 (강사 전용 화면)
 // 이 화면이 열릴 때 목록을 불러오고, 등록·수정·삭제하면 다시 불러온다.
 const students = ref<Student[]>([])
 const { error, busy, run } = useAction()

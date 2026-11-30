@@ -21,19 +21,19 @@ import { StudentService } from './student.service';
 export class StudentController {
   constructor(private readonly studentService: StudentService) {}
 
-  /** FR-STD-01 학생 목록 */
+  /** 학생 목록 */
   @Get()
   findAll(): Promise<StudentView[]> {
     return this.studentService.findAll();
   }
 
-  /** FR-STD-02 학생 등록 */
+  /** 학생 등록 */
   @Post()
   create(@Body() dto: CreateStudentDto): Promise<StudentView> {
     return this.studentService.create(dto);
   }
 
-  /** FR-STD-02 학생 수정 (보낸 필드만) */
+  /** 학생 수정 (보낸 필드만) */
   @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -42,7 +42,7 @@ export class StudentController {
     return this.studentService.update(id, dto);
   }
 
-  /** FR-STD-02 학생 삭제 (Soft Delete) */
+  /** 학생 삭제 (Soft Delete) */
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number): Promise<void> {
     return this.studentService.remove(id);

@@ -126,7 +126,7 @@ export class StudyRoomService implements OnModuleInit {
     });
   }
 
-  /** FR-ROM-01 / FN-ROM-01: 삭제되지 않은 자습실 (currentCount 가 현재 신청 인원) */
+  /** 삭제되지 않은 자습실 (currentCount 가 현재 신청 인원) */
   findAll(): Promise<StudyRoom[]> {
     return this.rooms.findAll((r) => r.deletedAt === null);
   }
@@ -136,7 +136,6 @@ export class StudyRoomService implements OnModuleInit {
     return this.getOrThrow(id); // 없으면 ROOM_NOT_FOUND
   }
 
-  /** FR-ROM-02 / FN-ROM-02 */
   async create(dto: CreateStudyRoomDto): Promise<StudyRoom> {
     // 입력 날짜를 UTC ISO 문자열로 통일하고, 시작 < 종료 인지 검사한다 (DTO 는 형식만 검사함)
     const startDate = this.toIso(dto.startDate);
@@ -163,7 +162,6 @@ export class StudyRoomService implements OnModuleInit {
   }
 
   /**
-   * FR-ROM-04 / FR-ROM-06
    * 기존 신청이 규칙을 벗어나게 되는 수정은 거부한다 (자동으로 신청을 바꾸거나 취소하지 않음).
    */
   update(id: number, dto: UpdateStudyRoomDto): Promise<StudyRoom> {
@@ -289,7 +287,7 @@ export class StudyRoomService implements OnModuleInit {
     }
   }
 
-  /** FR-ROM-05 / FN-ROM-04: Soft Delete. 기존 신청과 이력은 그대로 남긴다. */
+  /** Soft Delete. 기존 신청과 이력은 그대로 남긴다. */
   remove(id: number): Promise<void> {
     return this.db.transaction(async () => {
       const room = await this.getActiveOrThrow(id); // 이미 삭제된 자습실이면 ROOM_DELETED

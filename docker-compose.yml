@@ -2,9 +2,9 @@ services:
   backend:
     build: ./backend
     environment:
-      # 기본은 JSON 파일 DB(아래 볼륨에 저장). Oracle 을 쓰려면 실행할 때 환경 변수로 넘긴다.
-      #   예) DB_TYPE=oracle ORACLE_USER=... ORACLE_PASSWORD=... ORACLE_CONNECT_STRING=host:1521/FREEPDB1 docker compose up -d --build
-      DB_TYPE: ${DB_TYPE:-json}
+      # 기본은 함께 뜨는 PostgreSQL. DB_TYPE=json(파일 DB) 이나 oracle 로 바꿀 수 있다.
+      DB_TYPE: ${DB_TYPE:-postgres}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://jarijab:${POSTGRES_PASSWORD:-jarijab-local}@postgres:5432/jarijab}
       ORACLE_USER: ${ORACLE_USER:-}
       ORACLE_PASSWORD: ${ORACLE_PASSWORD:-}
       ORACLE_CONNECT_STRING: ${ORACLE_CONNECT_STRING:-}
@@ -12,6 +12,8 @@ services:
       JWT_SECRET: ${JWT_SECRET:-}
       INSTRUCTOR_ID: ${INSTRUCTOR_ID:-admin}
       INSTRUCTOR_PASSWORD: ${INSTRUCTOR_PASSWORD:-admin1234}
+      # 처음 실행할 때 예시 강사를 넣을지. 공개 서버에서는 false 로 둔다 (초기 비밀번호가 사번이라 추측하기 쉽다)
+      SEED_SAMPLE_INSTRUCTORS: ${SEED_SAMPLE_INSTRUCTORS:-true}
       # 예약 가능 기간(일): 지금부터 이 일수 이내의 방문 시간만 신청할 수 있다
       BOOKING_MAX_DAYS_AHEAD: ${BOOKING_MAX_DAYS_AHEAD:-3}
       # 로그인 시도 제한: 연속 실패 허용 횟수와 잠금 시간(분)
@@ -23,12 +25,32 @@ services:
       # JSON DB(db.json)를 named volume 에 보관 -> 컨테이너를 다시 만들어도 데이터 유지
       - db-data:/app/data
     depends_on:
-      - seaweedfs
+      seaweedfs:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # 데이터베이스. 외부에 포트를 열지 않는다. 스키마는 데이터 볼륨이 비어 있는 첫 실행 때 한 번 적용된다.
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: jarijab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jarijab-local}
+      POSTGRES_DB: jarijab
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db/postgres/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U jarijab -d jarijab']
+      interval: 5s
+      timeout: 3s
+      retries: 20
     restart: unless-stopped
 
   # 자습실 사진 파일 저장소. master + volume + filer 를 한 컨테이너로 띄운다 (외부에 포트를 열지 않는다: 백엔드만 접근)
   seaweedfs:
-    image: chrislusf/seaweedfs:latest
+    image: chrislusf/seaweedfs:4.53
     command: server -filer -dir=/data -master.volumeSizeLimitMB=256 -volume.max=8
     volumes:
       - seaweed-data:/data
@@ -45,4 +67,5 @@ services:
 
 volumes:
   db-data:
+  postgres-data:
   seaweed-data:

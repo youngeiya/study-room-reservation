@@ -22,7 +22,7 @@ import {
 } from './visit.entity';
 
 /**
- * 방문 신청의 업무 규칙. 이 과제의 핵심 서비스.
+ * 방문 신청의 업무 규칙. 이 서비스의 핵심.
  *
  * 모든 쓰기는 "한 트랜잭션"에서 아래 세 가지를 함께 처리한다.
  *   1) 신청(VisitReservation) 상태 변경
@@ -69,7 +69,7 @@ export class VisitService {
     private readonly clock: Clock,
   ) {}
 
-  /** FR-VST-01 / FN-VST-01: 방문 신청 (운영 기간·정원·중복 검사) */
+  /** 방문 신청 (운영 기간·정원·중복 검사) */
   create(roomId: number, dto: CreateVisitDto): Promise<VisitReservation> {
     const visitAt = this.toIso(dto.visitAt);
     // 재시도 때 처음부터 다시 실행되므로, 필요한 값은 모두 이 안에서 새로 읽는다.
@@ -110,7 +110,7 @@ export class VisitService {
     });
   }
 
-  /** FR-VST-02 / FN-VST-02: 방문 시간 수정 (운영 기간 안에서만). 인원은 변하지 않는다. */
+  /** 방문 시간 수정 (운영 기간 안에서만). 인원은 변하지 않는다. */
   update(id: number, dto: UpdateVisitDto): Promise<VisitReservation> {
     const visitAt = this.toIso(dto.visitAt);
     return this.db.transaction(async () => {
@@ -150,7 +150,7 @@ export class VisitService {
   }
 
   /**
-   * FR-VST-03 / FN-VST-03: 방문 취소 (정원 복원).
+   * 방문 취소 (정원 복원).
    * 자습실이 삭제된 뒤에도 취소는 허용한다 (신청·수정만 막는다).
    */
   cancel(id: number, dto: CancelVisitDto): Promise<VisitReservation> {
@@ -173,7 +173,7 @@ export class VisitService {
     });
   }
 
-  /** FR-ROM-03 / FN-ROM-03: 자습실의 신청·수정·취소 이력 (시간순). 삭제된 자습실도 조회 가능. */
+  /** 자습실의 신청·수정·취소 이력 (시간순). 삭제된 자습실도 조회 가능. */
   async findHistories(roomId: number): Promise<VisitHistoryView[]> {
     await this.getRoomOrThrow(roomId);
     const histories = await this.histories.findAll((h) => h.roomId === roomId);
@@ -185,7 +185,7 @@ export class VisitService {
       .map((h) => ({ ...h, studentName: names.get(h.studentId) ?? null }));
   }
 
-  /** FR-VST-04 / FN-VST-04: 학생 본인의 신청 목록 */
+  /** 학생 본인의 신청 목록 */
   async findByStudent(studentId: number): Promise<VisitView[]> {
     await this.assertStudentExists(studentId);
     const visits = await this.visits.findAll((v) => v.studentId === studentId);

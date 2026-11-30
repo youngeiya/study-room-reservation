@@ -5,7 +5,7 @@ import { Database, TransactionOptions } from '../database';
 import { OptimisticLockError } from '../optimistic-lock.error';
 import type { BaseEntity, Repository } from '../repository';
 import { OracleRepository } from './oracle-repository';
-import { tableSpecOf } from './oracle-mappings';
+import { tableSpecOf } from '../table-specs';
 
 export interface OracleConfig {
   user: string;

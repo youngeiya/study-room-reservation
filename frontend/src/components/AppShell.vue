@@ -51,8 +51,8 @@ function logout() {
         class="me-1"
         @click="drawer = !drawer"
       />
-      <BrandLogo :height="46" class="me-2" />
-      <span class="brand-name me-3">부엉이 라이브러리</span>
+      <BrandLogo :height="40" class="me-3" />
+      <span class="brand-name me-3">자리잡</span>
       <span class="site-divider me-3" />
       <span class="sub-title">{{ title }}</span>
 

@@ -1,4 +1,4 @@
-// 부엉이 라이브러리 관(건물) 정보 (이용 안내 · 오시는 길). 안내 내용을 바꾸려면 이 파일만 고치면 된다.
+// 자리잡 관(건물) 정보 (이용 안내 · 오시는 길). 안내 내용을 바꾸려면 이 파일만 고치면 된다.
 // ※ 이름·주소는 시연용으로 임의로 만든 가상의 정보이며, 실제 장소와 관계없다.
 
 import type { HallCode } from '@/api/types'
@@ -21,32 +21,32 @@ export const HALLS: Hall[] = [
   {
     code: 'MAIN',
     short: '본관',
-    name: '부엉이 라이브러리 본관',
-    address: '서울특별시 올빼미구 지혜로 12',
-    detail: '부엉빌딩 3~5층',
+    name: '자리잡 본관',
+    address: '서울특별시 가상구 배움로 12',
+    detail: '배움빌딩 3~5층',
     hours: '00:00~24:00',
   },
   {
     code: 'ANNEX',
     short: '별관',
-    name: '부엉이 라이브러리 별관',
-    address: '서울특별시 올빼미구 지혜로 18',
-    detail: '둥지빌딩 2층',
+    name: '자리잡 별관',
+    address: '서울특별시 가상구 배움로 18',
+    detail: '나눔빌딩 2층',
     hours: '00:00~24:00',
   },
   {
     code: 'EAST',
     short: '동관',
-    name: '부엉이 라이브러리 동관',
-    address: '서울특별시 올빼미구 동쪽숲길 7',
+    name: '자리잡 동관',
+    address: '서울특별시 가상구 동녘길 7',
     detail: '새벽타워 6층',
     hours: '00:00~24:00',
   },
   {
     code: 'WEST',
     short: '서관',
-    name: '부엉이 라이브러리 서관',
-    address: '서울특별시 올빼미구 서쪽숲길 25',
+    name: '자리잡 서관',
+    address: '서울특별시 가상구 서녘길 25',
     detail: '노을빌딩 4층',
     hours: '00:00~24:00',
   },
@@ -56,4 +56,4 @@ export const HALLS: Hall[] = [
 export const hallOf = (code: HallCode | null | undefined) => HALLS.find((h) => h.code === code)
 
 export const INTRO =
-  '부엉이 라이브러리는 본관·별관·동관·서관 4개 관에서 운영하는 학원 연계 독서실(자습실)입니다. 이 시스템에서 관별 자습실의 정원을 확인하고 방문 시간을 미리 신청할 수 있어요.'
+  '자리잡은 본관·별관·동관·서관 4개 관의 자습실을 한곳에서 예약하는 서비스입니다. 관별 자습실의 정원을 확인하고 방문 시간을 미리 신청할 수 있어요.'

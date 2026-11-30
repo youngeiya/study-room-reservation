@@ -8,7 +8,7 @@ import { useSessionStore } from '@/stores/session'
 import { useStatusStore } from '@/stores/status'
 import { formatDateTime, isoToLocalInput, localInputToIso } from '@/utils/datetime'
 
-// FR-VST-04: 학생 본인의 신청 목록 (취소된 신청도 상태와 함께 보여 준다)
+// 학생 본인의 신청 목록 (취소된 신청도 상태와 함께 보여 준다)
 const session = useSessionStore()
 const names = useRouteNames()
 const status = useStatusStore() // 수정·취소하면 상단바의 현황을 다시 불러오게 알린다
@@ -29,7 +29,7 @@ function startEdit(v: VisitView) {
   editValue.value = isoToLocalInput(v.visitAt)
 }
 
-// FR-VST-02: 방문 시간 수정
+// 방문 시간 수정
 async function saveEdit(v: VisitView) {
   const updated = await run(() =>
     api.updateVisit(v.id, { visitAt: localInputToIso(editValue.value) }),
@@ -41,7 +41,7 @@ async function saveEdit(v: VisitView) {
   }
 }
 
-// FR-VST-03: 방문 취소
+// 방문 취소
 async function cancel(v: VisitView) {
   if (!confirm('방문 신청을 취소할까요?')) return
   const cancelled = await run(() => api.cancelVisit(v.id))

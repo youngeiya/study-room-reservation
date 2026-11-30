@@ -103,7 +103,7 @@ VALUES (:reservation_id, :room_id, :student_id, 'UPDATE', :old_visit_at, :new_vi
 UPDATE study_room SET version = version + 1 WHERE id = :room_id AND version = :room_version;
 
 -- ---------------------------------------------------------------------
--- [자습실 수정] 보낸 필드만 수정. 아래 검사를 통과해야 한다 (FR-ROM-06)
+-- [자습실 수정] 보낸 필드만 수정. 아래 검사를 통과해야 한다
 --   · 새 최대 인원 < 현재 신청 인원 이면 거부   (ck_room_count_range 제약도 최종 방어)
 --   · 새 운영 기간 밖으로 밀려나는 활성 신청이 있으면 거부
 -- ---------------------------------------------------------------------
