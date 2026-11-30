@@ -72,7 +72,7 @@ async function load() {
     loadedAt.value = Date.now()
     if (!session.isInstructor) maxDaysAhead.value = (await api.getBookingPolicy()).maxDaysAhead
     if (session.isInstructor) {
-      histories.value = await api.listHistories(roomId.value) // FR-ROM-03
+      histories.value = await api.listHistories(roomId.value)
     } else if (session.studentId !== null) {
       const mine = await api.listStudentVisits(session.studentId)
       myVisits.value = mine
@@ -131,7 +131,7 @@ async function removeImage() {
 }
 
 // ── 학생 ──
-// FR-VST-01: 방문 신청 (운영 기간·정원·중복 검사는 서버가 한다)
+// 방문 신청 (운영 기간·정원·중복 검사는 서버가 한다)
 async function apply() {
   if (session.studentId === null || !applyInput.value) return
   const created = await run(() =>
@@ -162,7 +162,7 @@ function closeEdit() {
   visitInput.value = ''
 }
 
-// FR-VST-02: 방문 시간 수정 (옮기려는 날짜에 다른 신청이 있으면 서버가 거부한다)
+// 방문 시간 수정 (옮기려는 날짜에 다른 신청이 있으면 서버가 거부한다)
 async function saveVisit(visit: VisitView) {
   const updated = await run(() =>
     api.updateVisit(visit.id, { visitAt: localInputToIso(visitInput.value) }),
@@ -174,7 +174,7 @@ async function saveVisit(visit: VisitView) {
   }
 }
 
-// FR-VST-03: 방문 취소
+// 방문 취소
 async function cancelVisit(visit: VisitView) {
   if (!confirm('방문 신청을 취소할까요?')) return
   const cancelled = await run(() => api.cancelVisit(visit.id))

@@ -45,7 +45,7 @@ async function load() {
   if (list) rooms.value = list
 }
 
-// FR-ROM-02: 자습실 등록
+// 자습실 등록
 async function create(payload: RoomPayload) {
   const created = await run(() => api.createRoom(payload))
   if (created) {
@@ -54,7 +54,7 @@ async function create(payload: RoomPayload) {
   }
 }
 
-// FR-ROM-05: 자습실 삭제 (Soft Delete — 서버가 deletedAt 만 기록한다)
+// 자습실 삭제 (Soft Delete — 서버가 deletedAt 만 기록한다)
 async function remove(room: StudyRoom) {
   if (!confirm(`'${room.name}' 자습실을 삭제할까요?`)) return
   const done = await run(async () => {

@@ -150,13 +150,13 @@ export class StudentService implements OnModuleInit {
     }
   }
 
-  /** FR-STD-01 / FN-STD-01: 삭제된 학생은 제외한다. (조건: deletedAt 이 null 인 학생만) */
+  /** 삭제된 학생은 제외한다. (조건: deletedAt 이 null 인 학생만) */
   async findAll(): Promise<StudentView[]> {
     const list = await this.students.findAll((s) => s.deletedAt === null);
     return list.map(toStudentView); // 비밀번호 해시는 내려보내지 않는다
   }
 
-  /** FR-STD-02 / FN-STD-02: 학생 등록. 새 학생은 항상 재원(ENROLLED) 상태로 시작한다. */
+  /** 학생 등록. 새 학생은 항상 재원(ENROLLED) 상태로 시작한다. */
   async create(dto: CreateStudentDto): Promise<StudentView> {
     const now = this.clock.now().toISOString();
     const studentNo = dto.studentNo.trim();
@@ -187,7 +187,7 @@ export class StudentService implements OnModuleInit {
   }
 
   /**
-   * FR-STD-02: 학생 수정. 보낸 필드만 바꾸고, 삭제된 학생은 수정할 수 없다.
+   * 학생 수정. 보낸 필드만 바꾸고, 삭제된 학생은 수정할 수 없다.
    * 재원 → 휴원·퇴원으로 바꾸려면 활성 신청이 없어야 한다 (삭제와 같은 원칙).
    */
   async update(id: number, dto: UpdateStudentDto): Promise<StudentView> {
@@ -238,9 +238,9 @@ export class StudentService implements OnModuleInit {
   }
 
   /**
-   * FR-STD-02: 학생 삭제 (Soft Delete).
+   * 학생 삭제 (Soft Delete).
    * 방문 신청이 남아 있으면(ACTIVE) 거부한다. 신청과 자습실 인원을 시스템이 임의로 바꾸지 않고,
-   * 강사가 먼저 정리하도록 한다 (자습실 수정 때의 FR-ROM-06 과 같은 원칙).
+   * 강사가 먼저 정리하도록 한다 (자습실 수정 때와 같은 원칙).
    * 취소된 신청과 이력은 그대로 남고, 이력에는 삭제된 학생의 이름도 계속 보인다.
    *
    * 동시성: 같은 학생이 막 신청하는 요청과 부딪히면, 신청 쪽이 학생 행의 version 도 올리기 때문에
