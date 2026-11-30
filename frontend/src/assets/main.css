@@ -1,10 +1,13 @@
 /*
- * 시대인재 홈페이지의 느낌(흰 배경, 검정 글씨, 가는 선, 절제된 색, 큰 제목)에 맞춘 전역 스타일.
+ * 전역 스타일: 옅은 파란 배경, 흰 카드, 파란 포인트.
  * 부품 모양은 Vuetify 가 담당하고, 여기에는 테마만으로 바꿀 수 없는 것만 둔다.
  */
 :root {
-  --line: #e4e4e4; /* 가는 구분선 */
-  --muted: #8a8a8a; /* 보조 글씨 */
+  --line: #e2e8f0; /* 가는 구분선 */
+  --muted: #64748b; /* 보조 글씨 */
+  --ink: #0f172a; /* 본문 글씨 */
+  --brand: #2563eb;
+  --brand-soft: #eaf1ff;
 }
 
 /* 글꼴: Pretendard(index.html 에서 불러옴). 불러오지 못하면 시스템 글꼴로 대신한다 */
@@ -18,26 +21,26 @@ body,
     'Malgun Gothic',
     sans-serif !important;
   letter-spacing: -0.01em;
-  color: #111;
+  color: var(--ink);
 }
 
 /* 버튼: 대문자·굵은 글씨 없이 담백하게 */
 .v-btn {
   text-transform: none;
   letter-spacing: -0.01em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* 카드: 그림자 대신 가는 선 */
+/* 카드: 가는 선 + 옅은 파란 그림자 */
 .v-card {
-  box-shadow: none !important;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.06) !important;
   border: 1px solid var(--line);
 }
 
 /* 페이지 제목: 크고 가볍게 */
 .v-main h1.text-h5 {
   font-size: 2rem !important;
-  font-weight: 500 !important;
+  font-weight: 700 !important;
   letter-spacing: -0.03em !important;
   line-height: 1.3 !important;
 }
@@ -53,7 +56,7 @@ body,
   padding: 0 14px;
 }
 .site-header .nav-link.v-btn--active {
-  color: #111;
+  color: var(--brand);
   font-weight: 700;
 }
 /* 활성 메뉴에 Vuetify 기본 배경 효과를 쓰지 않는다 (글씨 굵기와 색으로만 구분) */
@@ -61,13 +64,14 @@ body,
   display: none;
 }
 .site-header .brand-name {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--brand);
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .site-header .sub-title {
-  color: #b5b5b5;
+  color: var(--muted);
   font-size: 1.05rem;
   letter-spacing: 0.04em;
 }
@@ -81,12 +85,12 @@ body,
 .site-divider {
   width: 1px;
   height: 14px;
-  background: #d6d6d6;
+  background: var(--line);
 }
 
 /* 표: 머리글은 연한 회색 글씨 */
 .v-table {
-  --v-table-header-color: #6b6b6b;
+  --v-table-header-color: #475569;
 }
 .v-table thead th {
   font-weight: 600 !important;
@@ -108,15 +112,16 @@ body,
   margin-bottom: 4px;
   min-height: 46px;
   font-weight: 500;
-  color: #444;
+  color: #334155;
 }
 /* 아이콘과 글자 사이 간격을 좁힌다 */
 .side-nav .v-list-item__spacer {
   width: 14px !important;
 }
 .side-nav .v-list-item--active {
-  background: #111 !important;
-  color: #fff !important;
+  background: var(--brand-soft) !important;
+  color: var(--brand) !important;
+  font-weight: 700;
 }
 .side-nav .v-list-item--active .v-list-item__overlay {
   display: none;

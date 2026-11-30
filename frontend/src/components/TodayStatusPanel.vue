@@ -108,7 +108,7 @@ onBeforeUnmount(() => clearInterval(timer))
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #111;
+  background: var(--brand);
   color: #fff;
   flex: none;
 }
